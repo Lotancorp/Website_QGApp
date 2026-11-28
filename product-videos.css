@@ -1,0 +1,4 @@
+.product-video-choices { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; max-height:140px; overflow:auto; }
+.product-video-choice { background:#171b22; color:#dce4ed; border:1px solid #46505c; border-radius:7px; padding:9px 12px; font:inherit; cursor:pointer; text-align:left; overflow-wrap:anywhere; max-width:100%; }
+.product-video-choice:hover,.product-video-choice:focus-visible { border-color:#8cdae5; }
+.product-video-choice[aria-pressed="true"] { background:#22333a; color:#b2f1f4; border-color:#70d7e5; }
