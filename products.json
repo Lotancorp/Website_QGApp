@@ -2459,7 +2459,8 @@
         "title": "",
         "url": "https://www.youtube.com/watch?v=y2DW0OIl7TY"
       }
-    ]
+    ],
+    "turntable": "turntable/batik_singularity/index.html"
   },
   {
     "_comment": "Products 80 Garuda Emperror Armor",
@@ -2489,7 +2490,8 @@
         "title": "",
         "url": "https://www.youtube.com/watch?v=txB-7w6YLVE"
       }
-    ]
+    ],
+    "turntable": "turntable/field_linen_shirt/index.html"
   },
   {
     "_comment": "Products 81 Symbol Of Warrio",
@@ -2519,6 +2521,7 @@
       "SOW",
       "set"
     ],
-    "rate": 4.9
+    "rate": 4.9,
+    "turntable": "turntable/symbol_of_warrior_warrior/index.html"
   }
 ]

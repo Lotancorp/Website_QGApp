@@ -852,10 +852,12 @@ async function loadImagesForProduct(product) {
 
   if (Array.isArray(product.images) && product.images.length) {
     // pastikan semua URL Cloudinary sudah optimized
-    return product.images.map(src => ensureCloudAuto(src));
+    const images = product.images.filter(src => typeof src === 'string' && src.trim());
+    if (images.length) return images.map(src => ensureCloudAuto(src.trim()));
   }
 
-  return [];
+  return typeof product.thumbnail === 'string' && product.thumbnail.trim()
+    ? [ensureCloudAuto(product.thumbnail.trim())] : [];
 }
 
 
@@ -881,8 +883,9 @@ function render(list) {
     // --- thumbnail priority logic ---
     let thumbSrc = p.thumbnail || (p.images && p.images.length ? p.images[0] : '') || 'assets/placeholder-thumb.jpg';
     thumbSrc = ensureCloudAuto(thumbSrc);
-    const youtubeBtn = p.youtube
-      ? `<a class="btn-outline btn-youtube" href="${p.youtube}" target="_blank" rel="noopener">YouTube</a>`
+    const firstVideo = QGProductVideos.list(p)[0];
+    const youtubeBtn = firstVideo
+      ? `<a class="btn-outline btn-youtube" href="${firstVideo.url.replaceAll('&','&amp;')}" target="_blank" rel="noopener">Watch Video</a>`
       : '';
     const inShortlist = isInShortlist(p.id);
     const cartLabel = inShortlist ? 'Remove' : 'Add to Cart';
@@ -1122,11 +1125,6 @@ document.body.addEventListener('click', async (e) => {
     if (!prod) return;
     // load images (product.images or from cloud_folder via proxy)
     const imgs = await loadImagesForProduct(prod);
-    if (!imgs || !imgs.length) {
-      // fallback: no images
-      showToastAt ? showToastAt('No images found for this item.', e, { type: 'error' }) : alert('No images found for this item.');
-      return;
-    }
     // attach fetched images to product temporarily so existing openGallery works
     prod.images = imgs; // keep first 10
 
@@ -1866,7 +1864,13 @@ document.body.addEventListener('click', async (e) => {
   
         // build embed url and assign (stop previous first)
         // add autoplay param only if you want autoplay
-        videoFrame.src = item.src + '?rel=0&showinfo=0';
+        videoFrame.src = item.src;
+        videoFrame.title = item.title || 'Product video';
+        if (productYoutube) {
+          productYoutube.href = item.url;
+          productYoutube.textContent = item.provider === 'drive' ? 'Open in Google Drive' : 'Open in YouTube';
+          productYoutube.style.display = 'inline-flex';
+        }
         // ensure allow attributes for fullscreen & autoplay
         videoFrame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
   
@@ -1899,6 +1903,9 @@ document.body.addEventListener('click', async (e) => {
       });
     }
   
+    document.querySelectorAll('#productVideoChoices button').forEach(button => {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.mediaIndex) === productIndex));
+    });
     // update caption / counter
     if (productCaption) productCaption.textContent = `${productIndex + 1} / ${productMedia.length}`;
   }
@@ -1910,31 +1917,26 @@ document.body.addEventListener('click', async (e) => {
     currentProductId = prod.id; 
     // 🔹 SIMPAN ID PRODUK AKTIF KE GLOBAL
     window.currentProductId = prod.id;
-    // 🔹 Normalisasi field youtube: bisa string atau array
-    const ytInfo = normalizeYoutubeField(prod.youtube);
-    const primaryYoutube = ytInfo.primary;
-    const extraYoutubes = ytInfo.extras;
-    productMedia = [];
-  
-    // video utama (untuk slide pertama)
-    if (primaryYoutube) {
-      const yid = extractYouTubeId(primaryYoutube);
-      if (yid) {
-        const embed = `https://www.youtube.com/embed/${yid}`;
-        const thumb = `https://img.youtube.com/vi/${yid}/hqdefault.jpg`;
-        productMedia.push({ type: 'video', src: embed, thumb });
-      }
-    }
-
-    // video tambahan hanya untuk gallery (preview)
-    if (extraYoutubes && extraYoutubes.length) {
-      extraYoutubes.forEach(url => {
-        const yid = extractYouTubeId(url);
-        if (!yid) return;
-        const embed = `https://www.youtube.com/embed/${yid}`;
-        const thumb = `https://img.youtube.com/vi/${yid}/hqdefault.jpg`;
-        productMedia.push({ type: 'video', src: embed, thumb });
+    const videos = QGProductVideos.list(prod);
+    const primaryYoutube = videos[0]?.url || null;
+    productMedia = videos.map((video, index) => ({
+      type: 'video', src: video.embed, thumb: video.thumb || prod.thumbnail || 'assets/placeholder-thumb.jpg',
+      title: video.title || `Video ${index + 1}`, provider: video.provider, url: video.url
+    }));
+    const videoChoices = document.getElementById('productVideoChoices');
+    if (videoChoices) {
+      videoChoices.replaceChildren();
+      videos.forEach((video, index) => {
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'product-video-choice';
+        button.dataset.mediaIndex = String(index);
+        button.textContent = `${video.title || `Video ${index + 1}`} · ${video.provider === 'drive' ? 'Google Drive' : 'YouTube'}`;
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', () => showProductAt(index));
+        videoChoices.appendChild(button);
       });
+      videoChoices.hidden = videos.length === 0;
+      videoChoices.style.display = videos.length ? 'flex' : 'none';
     }
 
     // sekarang gambar-gambar seperti biasa
@@ -1992,7 +1994,7 @@ document.body.addEventListener('click', async (e) => {
       // actual optimized thumb will be loaded lazily
       t.dataset.src = (m.type === 'video') ? (m.thumb || cloudThumb(m.src || '', 320)) : cloudThumb(m.src || m.thumb || '', 320);
       t.loading = 'lazy';
-      t.alt = (m.type === 'video') ? `${prod.name} - video preview` : `${prod.name} - thumb ${idx+1}`;
+      t.alt = (m.type === 'video') ? `${m.title || prod.name} - video preview` : `${prod.name} - thumb ${idx+1}`;
 
       // click opens media at index
       t.addEventListener('click', () => { showProductAt(idx); });
@@ -2081,6 +2083,7 @@ document.body.addEventListener('click', async (e) => {
     // youtube external button (ke kanan) - tetap ada
     if (primaryYoutube) {
       productYoutube.href = primaryYoutube;
+      productYoutube.textContent = videos[0].provider === 'drive' ? 'Open in Google Drive' : 'Open in YouTube';
       productYoutube.style.display = 'inline-flex';
     } else {
       productYoutube.style.display = 'none';
@@ -2124,6 +2127,7 @@ document.body.addEventListener('click', async (e) => {
       };
     }
     
+    if (window.QG3D) window.QG3D.show(prod);           // View 3D button (product-3d.js, "turntable" field)
     renderSimilarProducts(prod);
     productModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';

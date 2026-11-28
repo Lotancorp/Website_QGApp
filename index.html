@@ -36,6 +36,8 @@
   <link rel="stylesheet" href="storepage-futuristic.css" />
   <link rel="stylesheet" href="storepage-futuristic.css" />
   <script src="storepage-mobile.js" defer></script>
+  <link rel="stylesheet" href="product-videos.css">
+  <link rel="stylesheet" href="product-3d.css">
 </head>
 <body class="qg-orbital">
   <div class="app">
@@ -347,6 +349,7 @@
         </div>
 
         <!-- ✅ Thumbnails + caption -->
+        <div id="productVideoChoices" class="product-video-choices" aria-label="Product videos"></div>
         <div class="product-thumbs" id="productThumbs" role="list"></div>
         <div class="product-caption" id="productCaption"></div>
       </div>
@@ -366,6 +369,7 @@
         <div class="product-desc" id="productDesc">Description here...</div>
         <div id="productTags" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
         <div class="product-actions" style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="productView3D" class="btn-view3d">View 3D</button>
           <a id="productYoutube" class="btn-youtube" target="_blank" rel="noopener" style="display:none">YouTube</a>
           <button id="productCartBtn" class="btn-cart">Add to Cart</button>
           <button id="productContactBtn" class="btn-primary">Contact Me</button>
@@ -459,6 +463,8 @@
 <button id="mobileHandle" class="mobile-controls-handle" aria-label="Open controls" style="display:none;">☰</button>
 
 
+<script src="product-videos.js"></script>
+<script src="product-3d.js"></script>
 <script src="storepage.js"></script>
   <!-- Toast Notification -->
 
