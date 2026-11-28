@@ -2306,7 +2306,8 @@
       "sparta",
       "set"
     ],
-    "rate": 4.8
+    "rate": 4.8,
+    "turntable": "turntable/god_of_sparta/index.html"
   },
   {
     "_comment": "Products 74 Three Musketeer Aura",
@@ -2429,7 +2430,8 @@
       "Batik",
       "set"
     ],
-    "rate": 4.7
+    "rate": 4.7,
+    "turntable": "turntable/batik_singularity_weapons/index.html"
   },
   {
     "_comment": "Products 79 Batik Singularity Armor",
@@ -2491,7 +2493,7 @@
         "url": "https://www.youtube.com/watch?v=txB-7w6YLVE"
       }
     ],
-    "turntable": "turntable/field_linen_shirt/index.html"
+    "turntable": "turntable/garuda_emperror/index.html"
   },
   {
     "_comment": "Products 81 Symbol Of Warrio",
@@ -2522,6 +2524,6 @@
       "set"
     ],
     "rate": 4.9,
-    "turntable": "turntable/symbol_of_warrior_warrior/index.html"
+    "turntable": "turntable/symbol_of_warrior/index.html"
   }
 ]
