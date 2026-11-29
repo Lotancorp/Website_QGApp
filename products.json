@@ -2095,9 +2095,9 @@
     "id": 65,
     "name": "Dragon Sky Armor",
     "cat": "armor",
-    "price_usd": 50,
+    "price_usd": 50.0,
     "price_idr": 750000,
-    "rarity": "POPULAR",
+    "rarity": "RARE",
     "desc": "Dragon Sky Armor (Include Booster) is a custom RF Online skin a specialized combat exosuit designed by Quartz Gallery, combining refined aesthetics with battlefield endurance. Each segment of its plating is crafted to maintain structural integrity under extreme stress while amplifying the wearer’s agility and defensive resonance. The armor’s adaptive surface reflects both physical and elemental impacts, ensuring balanced protection without compromising mobility. Perfect for those who value precision and resilience on every front line.",
     "thumbnail": "https://res.cloudinary.com/do1nbyqv0/image/upload/v1781835396/ChatGPT_Image_Jun_19_2026_09_16_05_AM_btyfra.png",
     "images": [
@@ -2112,7 +2112,8 @@
       "dragon",
       "set"
     ],
-    "rate": 4.8
+    "rate": 4.8,
+    "turntable": "turntable/dragon_sky_armor/index.html"
   },
   {
     "_comment": "Products 66 Butterfly Wing Booster",
@@ -2160,7 +2161,8 @@
       "Abyssal",
       "set"
     ],
-    "rate": 4.9
+    "rate": 4.9,
+    "turntable": "turntable/abyssal_weapon/index.html"
   },
   {
     "_comment": "Products 68 Abyssal Collector Set",
@@ -2406,7 +2408,8 @@
       "bifrost",
       "set"
     ],
-    "rate": 4.8
+    "rate": 4.8,
+    "turntable": "turntable/bifrost_armor/index.html"
   },
   {
     "_comment": "Products 78 Batik Singularity Weapons",
@@ -2431,7 +2434,7 @@
       "set"
     ],
     "rate": 4.7,
-    "turntable": "turntable/batik_singularity_weapons/index.html"
+    "turntable": "turntable/batik_singularity_armor/index.html"
   },
   {
     "_comment": "Products 79 Batik Singularity Armor",
