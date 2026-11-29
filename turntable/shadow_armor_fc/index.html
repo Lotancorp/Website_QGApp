@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shadow Armor FC 360</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: one stage column - the turntable fills the card, the three view buttons under it */
+:root {
+  --bg: #10161d; --panel: #18212b; --edge: #8a7447; --gold: #f4c95d; --text: #e4e9ef; --dim: #8f9fb0; --glow: #3fd0e0;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif; --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html, body { height: 100% }
+body { background: var(--bg); color: var(--text); font-family: var(--body); display: flex; justify-content: center;
+       padding-block: 18px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.card { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.35rem, 4.6vw, 1.8rem); letter-spacing: .04em; margin: 0; color: var(--gold); text-wrap: balance }
+.race { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim) }
+.stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden;
+         background: #2e3a48; border: 1px solid var(--edge); touch-action: none; cursor: grab; user-select: none }
+.stage.dragging { cursor: grabbing }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none }
+.hint { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: .78rem; color: var(--text);
+        text-shadow: 0 1px 3px #000; opacity: .85; transition: opacity .6s }
+.hint.gone { opacity: 0 }
+.loader { position: absolute; left: 12px; top: 10px; font-size: .75rem; color: var(--dim); font-variant-numeric: tabular-nums }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.controls .label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-right: 4px }
+button { font: 500 .85rem var(--body); color: var(--text); background: var(--panel); border: 1px solid #2c3a49; border-radius: 16px;
+         padding: 6px 14px; cursor: pointer }
+button[aria-pressed="true"] { border-color: var(--edge); color: var(--gold) }
+button:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px }
+         grid-template-columns: auto 1fr; gap: 4px 14px; font-size: .88rem }
+@media (prefers-reduced-motion: reduce) { .hint { transition: none } }
+</style>
+
+<div class="card">
+  <header>
+    <h1>Shadow Armor FC</h1>
+  </header>
+
+  <div class="stage" id="stage" role="img" aria-label="Shadow Armor FC, turning 360 degrees">
+    <img id="frame" alt="" src="accretia/frames/p0_a000.webp">
+    <div class="loader" id="loader"></div>
+    <div class="hint" id="hint">Drag left / right to turn · up / down to change the view</div>
+  </div>
+
+  <div class="controls" id="raceRow" hidden>
+    <span class="label">Race</span>
+    <span id="races"></span>
+  </div>
+  <div class="controls">
+    <span class="label">View</span>
+    <span id="views"></span>
+  </div>
+</div>
+
+<script>
+const ANGLES = 72, LABELS = ["Eye level"], HEIGHTS = LABELS.length;
+// races of the product (one frame folder each), made by QG Turntable Studio
+const VARIANTS = [{"label": "Accretia", "dir": "accretia"}, {"label": "Bellato Male", "dir": "belmale"}, {"label": "Bellato Female", "dir": "belfemale"}, {"label": "Cora Male", "dir": "cormale"}, {"label": "Cora Female", "dir": "corfemale"}];
+let variant = 0;
+function button(parent, id, label) {
+  const b = document.createElement("button"); b.type = "button"; b.id = id; b.textContent = label;
+  parent.appendChild(b); parent.appendChild(document.createTextNode(" ")); return b;
+}
+// one button per camera height
+const views = document.getElementById("views");
+LABELS.forEach((label, i) => button(views, "h" + i, label));
+const races = document.getElementById("races");
+if (VARIANTS.length > 1) {
+  document.getElementById("raceRow").hidden = false;
+  VARIANTS.forEach((v, i) => button(races, "v" + i, v.label).addEventListener("click", () => setVariant(i)));
+}
+const img = document.getElementById("frame"), stage = document.getElementById("stage");
+const loader = document.getElementById("loader"), hint = document.getElementById("hint");
+
+const src = (p, a, v = variant) =>
+  `${VARIANTS[v].dir ? VARIANTS[v].dir + "/" : ""}frames/p${p}_a${String(a).padStart(3, "0")}.webp`;
+let angle = 0, height = 0, spinning = true;
+const cache = [], preloaded = new Set();
+
+// the shown race first, eye level first (what the visitor sees first), then the other heights
+function preload(v) {
+  if (preloaded.has(v)) return;
+  preloaded.add(v);
+  let loaded = 0;
+  for (const p of [height, ...LABELS.keys()].filter((x, i, all) => all.indexOf(x) === i)) for (let a = 0; a < ANGLES; a++) {
+    const im = new Image();
+    im.onload = im.onerror = () => { loaded++; if (v === variant) loader.textContent = loaded < ANGLES * HEIGHTS ? `Loading ${loaded} / ${ANGLES * HEIGHTS}` : ""; };
+    im.src = src(p, a, v); cache.push(im);
+  }
+}
+function setVariant(i) {
+  variant = i;
+  VARIANTS.forEach((_, k) => document.getElementById("v" + k)?.setAttribute("aria-pressed", String(k === i)));
+  preload(i); show();
+}
+
+function show() { img.src = src(height, ((angle % ANGLES) + ANGLES) % ANGLES); }
+function setHeight(h) {
+  height = Math.max(0, Math.min(HEIGHTS - 1, h));
+  for (let i = 0; i < HEIGHTS; i++) document.getElementById("h" + i).setAttribute("aria-pressed", String(i === height));
+  show();
+}
+function setSpin(on) { spinning = on; }
+
+for (let i = 0; i < HEIGHTS; i++) document.getElementById("h" + i).addEventListener("click", () => setHeight(i));
+setVariant(0);
+setHeight(height);
+
+// auto spin: 24 frames a second so the aura keeps moving, like the game
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce) setSpin(false);
+let last = 0;
+(function tick(now) {
+  if (spinning && now - last > 1000 / 24) { last = now; angle = (angle + 1) % ANGLES; show(); }
+  requestAnimationFrame(tick);
+})(0);
+
+// drag: 6 px per angle step, 70 px per height step
+let drag = null;
+stage.addEventListener("pointerdown", e => {
+  drag = { x: e.clientX, y: e.clientY, angle, height }; stage.setPointerCapture(e.pointerId);
+  stage.classList.add("dragging"); setSpin(false); hint.classList.add("gone");
+});
+stage.addEventListener("pointermove", e => {
+  if (!drag) return;
+  angle = drag.angle - Math.round((e.clientX - drag.x) / 6);
+  const h = drag.height + Math.round((e.clientY - drag.y) / 70);
+  if (h !== height) setHeight(h); else show();
+});
+const end = () => { drag = null; stage.classList.remove("dragging"); };
+stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+// keyboard: arrows turn / change height
+stage.tabIndex = 0;
+stage.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") { angle++; setSpin(false); show(); }
+  else if (e.key === "ArrowRight") { angle--; setSpin(false); show(); }
+  else if (e.key === "ArrowUp") setHeight(height - 1);
+  else if (e.key === "ArrowDown") setHeight(height + 1);
+});
+</script>
+
+</html>

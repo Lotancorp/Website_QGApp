@@ -3,7 +3,7 @@
     "_comment": "Products 1 Future Armor",
     "id": 1,
     "name": "Futuristic",
-    "cat": "collector",
+    "cat": "armor",
     "price_usd": 70.0,
     "price_idr": 1100000,
     "rarity": "OLD",
@@ -35,6 +35,11 @@
         "title": "",
         "url": "https://www.youtube.com/watch?v=SiNFoFyJSyE"
       }
+    ],
+    "turntable": [
+      "turntable/future_armor_wr/index.html",
+      "turntable/future_armor_rg/index.html",
+      "turntable/future_armor_fc/index.html"
     ]
   },
   {
@@ -67,7 +72,12 @@
       "shadow",
       "set"
     ],
-    "rate": 4.5
+    "rate": 4.5,
+    "turntable": [
+      "turntable/shadow_armor_wr/index.html",
+      "turntable/shadow_armor_rg/index.html",
+      "turntable/shadow_armor_fc/index.html"
+    ]
   },
   {
     "_comment": "Products 3 Samurai Armor",
@@ -99,14 +109,19 @@
       "samurai",
       "set"
     ],
-    "rate": 3.7
+    "rate": 3.7,
+    "turntable": [
+      "turntable/samurai_domain_wr/index.html",
+      "turntable/samurai_domain_rg/index.html",
+      "turntable/samurai_domain_fc/index.html"
+    ]
   },
   {
     "_comment": "Products 4 Dragon Knight Armor",
     "id": 4,
     "name": "Dragon Knight Saga",
-    "cat": "Armor",
-    "price_usd": 100,
+    "cat": "armor",
+    "price_usd": 100.0,
     "price_idr": 1500000,
     "rarity": "RARE",
     "desc": "Dragon Knight Armor is a custom RF Online skin a specialized combat exosuit designed by Quartz Gallery, combining refined aesthetics with battlefield endurance. Each segment of its plating is crafted to maintain structural integrity under extreme stress while amplifying the wearer’s agility and defensive resonance. The armor’s adaptive surface reflects both physical and elemental impacts, ensuring balanced protection without compromising mobility. Perfect for those who value precision and resilience on every front line.",
@@ -122,7 +137,7 @@
       "https://res.cloudinary.com/do1nbyqv0/image/upload/v1762696464/RF_Online_2025-11-09_20-49-05-489_qtgzc5.jpg",
       "https://res.cloudinary.com/do1nbyqv0/image/upload/v1762696461/RF_Online_2025-11-09_20-47-11-273_fimo7y.jpg"
     ],
-    "youtube": "https://youtu.be/QAvuhA979xQ",
+    "youtube": "https://www.youtube.com/watch?v=QAvuhA979xQ",
     "release_date": "12 November 2024",
     "tags": [
       "rf online",
@@ -131,7 +146,18 @@
       "DragonKnight",
       "set"
     ],
-    "rate": 4.4
+    "rate": 4.4,
+    "turntable": [
+      "turntable/dragon_knight_armor_wr/index.html",
+      "turntable/dragon_knight_armor_rg/index.html",
+      "turntable/dragon_knight_armor_fc/index.html"
+    ],
+    "videos": [
+      {
+        "title": "",
+        "url": "https://www.youtube.com/watch?v=QAvuhA979xQ"
+      }
+    ]
   },
   {
     "_comment": "Products 5 The Shadow knight Armor",
@@ -163,7 +189,12 @@
       "shadow",
       "set"
     ],
-    "rate": 4.3
+    "rate": 4.3,
+    "turntable": [
+      "turntable/igris_armor_wr/index.html",
+      "turntable/igris_armor_rg/index.html",
+      "turntable/igris_armor_fc/index.html"
+    ]
   },
   {
     "_comment": "Products 6 Future Weapon Set",
@@ -187,7 +218,8 @@
       "futuristic",
       "set"
     ],
-    "rate": 4.2
+    "rate": 4.2,
+    "turntable": "turntable/future_weapon_set/index.html"
   },
   {
     "_comment": "Products 7 Shadow Weapon Set",

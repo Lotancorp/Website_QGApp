@@ -16,7 +16,17 @@
   position: relative; width: min(560px, 100%); height: min(860px, calc(100vh - 32px));
   background: #10161d; border: 1px solid #8a7447; border-radius: 12px; overflow: hidden;
 }
-.qg3d-frame { width: 100%; height: 100%; border: 0; display: block; }
+.qg3d-panel { display: flex; flex-direction: column; }
+.qg3d-frame { width: 100%; flex: 1; min-height: 0; border: 0; display: block; }
+/* several sets of one product (WR / RG / FC): one button each, above the turntable */
+.qg3d-sets { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 56px 4px 14px; }
+.qg3d-sets[hidden] { display: none; }
+.qg3d-sets button {
+  font: 600 .85rem "Barlow", "Segoe UI", system-ui, sans-serif; color: #e4e9ef; background: #18212b;
+  border: 1px solid #2c3a49; border-radius: 16px; padding: 6px 16px; cursor: pointer;
+}
+.qg3d-sets button[aria-pressed="true"] { border-color: #8a7447; color: #f4c95d; }
+.qg3d-sets button:focus-visible { outline: 2px solid #3fd0e0; outline-offset: 2px; }
 .qg3d-close {
   position: absolute; top: 8px; right: 10px; z-index: 1; width: 36px; height: 36px; border-radius: 50%;
   border: 1px solid #2c3a49; background: #18212b; color: #e4e9ef; font-size: 22px; line-height: 1; cursor: pointer;
