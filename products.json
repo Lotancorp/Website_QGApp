@@ -395,8 +395,8 @@
     "_comment": "Products 11 Empire Armor Set",
     "id": 11,
     "name": "Empire Armor Set",
-    "cat": "Armor",
-    "price_usd": 80,
+    "cat": "armor",
+    "price_usd": 80.0,
     "price_idr": 1300000,
     "rarity": "RARE",
     "desc": "Empire Armor is a custom RF Online skin a specialized combat exosuit designed by Quartz Gallery, combining refined aesthetics with battlefield endurance. Each segment of its plating is crafted to maintain structural integrity under extreme stress while amplifying the wearer’s agility and defensive resonance. The armor’s adaptive surface reflects both physical and elemental impacts, ensuring balanced protection without compromising mobility. Perfect for those who value precision and resilience on every front line.",
@@ -412,7 +412,7 @@
       "https://res.cloudinary.com/do1nbyqv0/image/upload/v1762752863/RF_Online_2025-11-10_12-33-01-874_rcwcpc.jpg",
       "https://res.cloudinary.com/do1nbyqv0/image/upload/v1762752861/RF_Online_2025-11-10_12-33-08-798_q6pjds.jpg"
     ],
-    "youtube": "https://youtu.be/QAvuhA979xQ",
+    "youtube": "https://www.youtube.com/watch?v=gbV5mES_RMM",
     "release_date": "12 October 2024",
     "tags": [
       "rf online",
@@ -421,7 +421,18 @@
       "Empire",
       "set"
     ],
-    "rate": 4.2
+    "rate": 4.2,
+    "videos": [
+      {
+        "title": "",
+        "url": "https://www.youtube.com/watch?v=gbV5mES_RMM"
+      }
+    ],
+    "turntable": [
+      "turntable/roman_empire_wr/index.html",
+      "turntable/roman_empire_rg/index.html",
+      "turntable/roman_empire_fc/index.html"
+    ]
   },
   {
     "_comment": "Products 12 Ice Talon Set",
@@ -920,7 +931,11 @@
       "duo",
       "set"
     ],
-    "rate": 4.6
+    "rate": 4.6,
+    "turntable": [
+      "turntable/lucia_corvo/index.html",
+      "turntable/lucia_nero/index.html"
+    ]
   },
   {
     "_comment": "Products 19 Sung Jin Woo",
@@ -1111,7 +1126,8 @@
       "monster",
       "set"
     ],
-    "rate": 4.2
+    "rate": 4.2,
+    "turntable": "turntable/little_yetty/index.html"
   },
   {
     "_comment": "Products 27 Monster Roshan Christmas",
@@ -1535,7 +1551,8 @@
       "batik",
       "set"
     ],
-    "rate": 4.7
+    "rate": 4.7,
+    "turntable": "turntable/dimensional_set_armor_1/index.html"
   },
   {
     "_comment": "Products 41 Dimentional Weapon Set",
@@ -1901,7 +1918,8 @@
       "dragon",
       "set"
     ],
-    "rate": 4.8
+    "rate": 4.8,
+    "turntable": "turntable/terror_dragon_armor_special/index.html"
   },
   {
     "_comment": "Products 56 Dark Valentine Weapon Set",
