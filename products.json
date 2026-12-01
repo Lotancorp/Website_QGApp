@@ -243,7 +243,8 @@
       "shadow",
       "set"
     ],
-    "rate": 4.8
+    "rate": 4.8,
+    "turntable": "turntable/shadow_weapon_set/index.html"
   },
   {
     "_comment": "Products 8 Dragon Knight Weapon Set",
@@ -267,7 +268,8 @@
       "DragonKnight",
       "set"
     ],
-    "rate": 4.9
+    "rate": 4.9,
+    "turntable": "turntable/dragon_knight_weapon_set/index.html"
   },
   {
     "_comment": "Products 9 Shadow Knight Weapon Set",
@@ -291,7 +293,8 @@
       "shadow",
       "set"
     ],
-    "rate": 4.3
+    "rate": 4.3,
+    "turntable": "turntable/shadow_knight_weapon_set/index.html"
   },
   {
     "_comment": "Products 10 Mask Collection Set",
@@ -696,7 +699,8 @@
       "crazy rich",
       "set"
     ],
-    "rate": 4.4
+    "rate": 4.4,
+    "turntable": "turntable/fortune_booster_accretia/index.html"
   },
   {
     "_comment": "Products 15 Wind Collection Set",
@@ -882,7 +886,8 @@
       "heroes",
       "set"
     ],
-    "rate": 4.6
+    "rate": 4.6,
+    "turntable": "turntable/heroes_booster_16/index.html"
   },
   {
     "_comment": "Products 17 MAU - NEXT & PREV",
@@ -1368,7 +1373,8 @@
       "mask",
       "set"
     ],
-    "rate": 4.8
+    "rate": 4.8,
+    "turntable": "turntable/odin_warrior_36/index.html"
   },
   {
     "_comment": "Products 37 Ming Bin Gyu",
@@ -1697,7 +1703,12 @@
       "next",
       "set"
     ],
-    "rate": 4.9
+    "rate": 4.9,
+    "turntable": [
+      "turntable/next_armor_wr/index.html",
+      "turntable/next_armor_rg/index.html",
+      "turntable/next_armor_fc/index.html"
+    ]
   },
   {
     "_comment": "Products 47 Gilgamesh Armor",
@@ -1794,7 +1805,8 @@
       "monster",
       "set"
     ],
-    "rate": 4.8
+    "rate": 4.8,
+    "turntable": "turntable/the_dragon_rathalos/index.html"
   },
   {
     "_comment": "Products 51 Pirates of Novus",
@@ -1943,7 +1955,8 @@
       "valentine",
       "set"
     ],
-    "rate": 4.9
+    "rate": 4.9,
+    "turntable": "turntable/dark_valentine_weapon_set/index.html"
   },
   {
     "_comment": "Products 57 Dragon Emperius Armor",
@@ -2064,7 +2077,12 @@
       "demon",
       "set"
     ],
-    "rate": 4.5
+    "rate": 4.5,
+    "turntable": [
+      "turntable/demon_armor_wr/index.html",
+      "turntable/demon_armor_rg/index.html",
+      "turntable/demon_armor_fc/index.html"
+    ]
   },
   {
     "_comment": "Products 62 Black Jack Waiter Armor",
@@ -2088,7 +2106,8 @@
       "blackjack",
       "set"
     ],
-    "rate": 4.8
+    "rate": 4.8,
+    "turntable": "turntable/black_jack_waiter_armor_62/index.html"
   },
   {
     "_comment": "Products 63 Prime Council Armor",
@@ -2112,7 +2131,8 @@
       "council",
       "set"
     ],
-    "rate": 4.8
+    "rate": 4.8,
+    "turntable": "turntable/council_armor/index.html"
   },
   {
     "_comment": "Products 64 Saint Heaven Set",
@@ -2187,7 +2207,8 @@
       "wing",
       "set"
     ],
-    "rate": 4.4
+    "rate": 4.4,
+    "turntable": "turntable/heroic_blade_wing_accretia/index.html"
   },
   {
     "_comment": "Products 67 Abyssal Weapon Set",
@@ -2408,7 +2429,8 @@
       "mask",
       "set"
     ],
-    "rate": 4.9
+    "rate": 4.9,
+    "turntable": "turntable/celestial_general/index.html"
   },
   {
     "_comment": "Products 76 Dagnue Revamped Set",
@@ -2434,7 +2456,8 @@
       "mask",
       "set"
     ],
-    "rate": 4.7
+    "rate": 4.7,
+    "turntable": "turntable/dagnu/index.html"
   },
   {
     "_comment": "Products 77 Bifrost Armor",
