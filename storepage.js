@@ -1805,6 +1805,9 @@ document.body.addEventListener('click', async (e) => {
     productIndex = ((i % productMedia.length) + productMedia.length) % productMedia.length;
     const item = productMedia[productIndex];
   
+    const mediaStage = productModal.querySelector('.catalog-product-panel .product-main-wrap');
+    if (mediaStage) mediaStage.dataset.mediaType = item.type;
+
     const videoWrap = document.getElementById('productVideoWrap');
     const videoFrame = document.getElementById('productVideo'); // iframe
     const mainImg = document.getElementById('productMainImage'); // <img>
@@ -1875,7 +1878,7 @@ document.body.addEventListener('click', async (e) => {
         videoFrame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
   
         // Force-fill so it won't remain small due to other CSS
-        forceFillVideoWrapper();
+        if (!mediaStage) forceFillVideoWrapper();
   
         // finally show wrapper
         videoWrap.style.display = 'block';
@@ -2131,7 +2134,9 @@ document.body.addEventListener('click', async (e) => {
     renderSimilarProducts(prod);
     productModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-  
+    const productContent = productModal.querySelector('.catalog-product-panel .product-content');
+    if (productContent) productContent.scrollTop = 0;
+
     // show first media (video if present will be first)
     showProductAt(0);
   }
