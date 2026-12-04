@@ -39,7 +39,10 @@
     .brand small { color: #91a9ca; font-size: 12px; }
     .nav-links { margin-left: auto; display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 12px; }
     .nav-links a:hover { color: white; }
-    .nav-actions { display: flex; gap: 8px; }
+    .nav-actions { display: flex; align-items: flex-start; gap: 8px; }
+    .register-cta { display: grid; gap: 3px; text-align: center; }
+    .register-note { color: var(--muted); font-size: 11px; line-height: 1.2; }
+    .nav-actions .register-note { width: 72px; justify-self: center; font-size: 10px; }
     .menu-toggle { display: none; margin-left: auto; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; background: var(--panel); }
     .button { min-height: 41px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #18243a; font-size: 12px; font-weight: 750; transition: .2s; }
     .button:hover { transform: translateY(-2px); border-color: #82b1ff77; background: #203351; }
@@ -128,7 +131,7 @@
       <div class="nav-links" id="navLinks">
         <a href="#features">Features</a><a href="#setup">Getting started</a><a href="#tutorials">Tutorials</a><a href="addonpage.html">Add-Ons</a>
       </div>
-      <div class="nav-actions"><a class="button small" href="https://forms.gle/AW5tZStuq4HpND5x7" target="_blank" rel="noopener">Register</a><a class="button primary small" href="https://drive.google.com/file/d/1YYxdRgsWoTZGdrdVG6P-PjXec_v0iCgT/view?usp=drive_link" target="_blank" rel="noopener">Download</a></div>
+      <div class="nav-actions"><div class="register-cta"><a class="button small" aria-describedby="register-note-nav" href="https://forms.gle/AW5tZStuq4HpND5x7" target="_blank" rel="noopener">Register</a><small class="register-note" id="register-note-nav">Google sign-in required</small></div><a class="button primary small" href="https://drive.google.com/file/d/1YYxdRgsWoTZGdrdVG6P-PjXec_v0iCgT/view?usp=drive_link" target="_blank" rel="noopener">Download</a></div>
     </nav>
   </header>
 
@@ -210,7 +213,7 @@
         <a class="tutorial-link" href="https://youtu.be/GOzMCtsaWa8" target="_blank" rel="noopener"><span class="play-icon">▶</span><b>13 · EFF Converter</b></a>
         <a class="tutorial-link" href="https://youtu.be/8_YkH0OtCb4" target="_blank" rel="noopener"><span class="play-icon">▶</span><b>14 · Change Logs</b></a>
         <a class="tutorial-link" href="https://youtu.be/8dJOkJnO63Y" target="_blank" rel="noopener"><span class="play-icon">▶</span><b>15 · Batch Icon Creator</b></a>
-      </div><aside class="panel"><div class="kicker">Quick specs</div><h3 style="margin-top:7px">At a glance</h3><ul><li>Windows (64-bit)</li><li>$25 one-time software license</li><li>Free software updates</li><li>Excel workbook import and export</li><li>Selected batch editing tools</li><li>Built-in Add-Ons; paid licenses activated separately</li></ul><a class="button primary" style="width:100%;margin-top:14px" href="https://forms.gle/AW5tZStuq4HpND5x7" target="_blank" rel="noopener">Register</a></aside></div>
+      </div><aside class="panel"><div class="kicker">Quick specs</div><h3 style="margin-top:7px">At a glance</h3><ul><li>Windows (64-bit)</li><li>$25 one-time software license</li><li>Free software updates</li><li>Excel workbook import and export</li><li>Selected batch editing tools</li><li>Built-in Add-Ons; paid licenses activated separately</li></ul><div class="register-cta" style="margin-top:14px"><a class="button primary" aria-describedby="register-note-specs" href="https://forms.gle/AW5tZStuq4HpND5x7" target="_blank" rel="noopener">Register</a><small class="register-note" id="register-note-specs">Google sign-in required</small></div></aside></div>
     </div></section>
 
     <section class="section"><div class="wrap"><div class="panel addon-banner"><div><div class="kicker">Already included in the app</div><h2 style="margin:5px 0;font-size:26px">Explore the Add-On licenses.</h2><p>No separate Add-On downloads are needed. Compare the free tools and paid licenses, then contact us on WhatsApp to activate a paid Add-On.</p></div><a class="button primary" href="addonpage.html">View Add-Ons →</a></div></div></section>
