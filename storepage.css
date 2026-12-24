@@ -4839,3 +4839,9 @@ button.view-btn:hover {
     grid-row: 1 / span 2;
   }
 }
+
+/* ===== Sale event (sale.json) ===== */
+.sale-wrap{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;background:#000;border-radius:4px;padding:2px 2px 2px 2px;font-weight:700}
+.sale-badge{background:#a4d007;color:#16210a;padding:4px 7px;border-radius:3px;font-size:1.05em}
+.sale-old{color:#8a919a;text-decoration:line-through;font-size:.85em;font-weight:500}
+.sale-new{color:#fff;padding-right:6px}

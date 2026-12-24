@@ -217,6 +217,43 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ----------------- utilities -----------------
+// ----------------- sale event (sale.json) -----------------
+let saleConfig = { enabled: false, percent: 0 };
+
+async function loadSale() {
+  try {
+    const res = await fetch('sale.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const pct = Math.min(99, Math.max(0, Number(data.percent) || 0));
+    saleConfig = { enabled: !!data.enabled && pct > 0, percent: pct };
+  } catch (err) {
+    saleConfig = { enabled: false, percent: 0 };
+  }
+}
+
+function salePercent() {
+  return saleConfig.enabled ? saleConfig.percent : 0;
+}
+
+// harga setelah diskon event (harga asli kalau tidak ada event)
+function discounted(price) {
+  const base = Number(price || 0);
+  const pct = salePercent();
+  if (!pct) return base;
+  const v = base * (100 - pct) / 100;
+  return currency === 'usd' ? Math.round(v * 100) / 100 : Math.floor(v);
+}
+
+// HTML harga: badge -90%, harga asli dicoret, harga baru
+function priceHtml(price) {
+  const pct = salePercent();
+  if (!pct || !Number(price)) return formatPrice(price);
+  return `<span class="sale-wrap"><span class="sale-badge">-${pct}%</span>` +
+    `<span class="sale-old">${formatPrice(price)}</span>` +
+    `<span class="sale-new">${formatPrice(discounted(price))}</span></span>`;
+}
+
 function formatPrice(p) {
   if (currency === 'usd') return `$${Number(p).toFixed(2)}`;
   return `Rp ${Number(p).toLocaleString('id-ID')}`;
@@ -303,8 +340,8 @@ function getProductPrice(product) {
   if (!product) return 0;
 
   return currency === 'usd'
-    ? Number(product.price_usd || 0)
-    : Number(product.price_idr || 0);
+    ? discounted(product.price_usd)
+    : discounted(product.price_idr);
 }
 
 
@@ -948,7 +985,7 @@ function render(list) {
     
         <!-- meta: kolom kanan yang berisi harga + rating (di-align ke kanan) -->
         <div class="meta">
-          <div class="value">${formatPrice(currency === 'usd' ? p.price_usd : p.price_idr)}</div>
+          <div class="value">${priceHtml(currency === 'usd' ? p.price_usd : p.price_idr)}</div>
           ${rateHtml}
         </div>
       </div>
@@ -983,7 +1020,7 @@ function applyFilters() {
     const desc = (p.desc || '').toLowerCase();
     const matchesQ = !q || name.includes(q) || desc.includes(q);
     const matchesCat = activeCat === 'all' || p.cat === activeCat;
-    const priceCheck = (currency === 'usd') ? (p.price_usd || 0) : (p.price_idr || 0);
+    const priceCheck = discounted((currency === 'usd') ? (p.price_usd || 0) : (p.price_idr || 0));
     const matchesPrice = (priceCheck >= min && priceCheck <= max);
     return matchesQ && matchesCat && matchesPrice;
   });
@@ -998,16 +1035,16 @@ function applyFilters() {
   if (sortVal === 'price-asc') {
     filtered.sort((a, b) =>
       currency === 'usd'
-        ? (a.price_usd || 0) - (b.price_usd || 0)
-        : (a.price_idr || 0) - (b.price_idr || 0)
+        ? discounted(a.price_usd) - discounted(b.price_usd)
+        : discounted(a.price_idr) - discounted(b.price_idr)
     );
   }
   
   if (sortVal === 'price-desc') {
     filtered.sort((a, b) =>
       currency === 'usd'
-        ? (b.price_usd || 0) - (a.price_usd || 0)
-        : (b.price_idr || 0) - (a.price_idr || 0)
+        ? discounted(b.price_usd) - discounted(a.price_usd)
+        : discounted(b.price_idr) - discounted(a.price_idr)
     );
   }
   
@@ -2019,7 +2056,7 @@ document.body.addEventListener('click', async (e) => {
     productDesc.textContent = prod.desc || '';
     if (productRelease) productRelease.textContent = prod.release_date ? `Release: ${prod.release_date}` : 'Release: -';
     if (productRarity) productRarity.textContent = prod.rarity || '';
-    if (productPrice) productPrice.textContent = formatPrice(currency === 'usd' ? prod.price_usd : prod.price_idr);
+    if (productPrice) productPrice.innerHTML = priceHtml(currency === 'usd' ? prod.price_usd : prod.price_idr);
     if (productSKU) productSKU.textContent = prod.id || '-';
   
     // rating (keep existing logic)
@@ -2534,6 +2571,7 @@ async function openProductFromUrlQuery() {
 // ----------------- INIT -----------------
 async function init() {
   // 1) load data dulu
+  await loadSale();
   await loadProducts();
 
   // 2) tentukan currency awal
