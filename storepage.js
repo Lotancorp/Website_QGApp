@@ -218,40 +218,65 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ----------------- utilities -----------------
 // ----------------- sale event (sale.json) -----------------
-let saleConfig = { enabled: false, percent: 0 };
+let saleEvents = [];
+const SALE_TZ = '+07:00'; // event dates are Western Indonesia Time (WIB)
+
+function saleParseEvent(raw) {
+  const pct = Math.min(99, Math.max(0, Number(raw && raw.percent) || 0));
+  const cats = Array.isArray(raw && raw.categories)
+    ? raw.categories.map(String).filter(Boolean) : [];
+  const startMs = raw && raw.start ? Date.parse(`${raw.start}T00:00:00${SALE_TZ}`) : NaN;
+  const endMs = raw && raw.end ? Date.parse(`${raw.end}T23:59:59.999${SALE_TZ}`) : NaN;
+  return {
+    enabled: !!(raw && raw.enabled) && pct > 0,
+    percent: pct,
+    categories: cats, // empty = all categories
+    startMs: isNaN(startMs) ? null : startMs,
+    endMs: isNaN(endMs) ? null : endMs,
+  };
+}
 
 async function loadSale() {
   try {
     const res = await fetch('sale.json', { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
-    const pct = Math.min(99, Math.max(0, Number(data.percent) || 0));
-    saleConfig = { enabled: !!data.enabled && pct > 0, percent: pct };
+    const list = Array.isArray(data.events) ? data.events : [data]; // old files: one event
+    saleEvents = list.map(saleParseEvent).filter(e => e.enabled);
   } catch (err) {
-    saleConfig = { enabled: false, percent: 0 };
+    saleEvents = [];
   }
 }
 
-function salePercent() {
-  return saleConfig.enabled ? saleConfig.percent : 0;
+// discount % that applies to this product right now (0 = none)
+function salePercent(product) {
+  const now = Date.now();
+  let best = 0;
+  for (const e of saleEvents) {
+    if (e.startMs !== null && now < e.startMs) continue;
+    if (e.endMs !== null && now > e.endMs) continue;
+    if (e.categories.length && !(product && e.categories.includes(String(product.cat)))) continue;
+    if (e.percent > best) best = e.percent;
+  }
+  return best;
 }
 
 // harga setelah diskon event (harga asli kalau tidak ada event)
-function discounted(price) {
+function discounted(price, product) {
   const base = Number(price || 0);
-  const pct = salePercent();
+  const pct = salePercent(product);
   if (!pct) return base;
   const v = base * (100 - pct) / 100;
   return currency === 'usd' ? Math.round(v * 100) / 100 : Math.floor(v);
 }
 
 // HTML harga: badge -90%, harga asli dicoret, harga baru
-function priceHtml(price) {
-  const pct = salePercent();
+function priceHtml(price, product) {
+  const pct = salePercent(product);
   if (!pct || !Number(price)) return formatPrice(price);
   return `<span class="sale-wrap"><span class="sale-badge">-${pct}%</span>` +
     `<span class="sale-old">${formatPrice(price)}</span>` +
-    `<span class="sale-new">${formatPrice(discounted(price))}</span></span>`;
+    `<span class="sale-new">${formatPrice(discounted(price, product))}</span></span>`;
 }
 
 function formatPrice(p) {
@@ -340,8 +365,8 @@ function getProductPrice(product) {
   if (!product) return 0;
 
   return currency === 'usd'
-    ? discounted(product.price_usd)
-    : discounted(product.price_idr);
+    ? discounted(product.price_usd, product)
+    : discounted(product.price_idr, product);
 }
 
 
@@ -985,7 +1010,7 @@ function render(list) {
     
         <!-- meta: kolom kanan yang berisi harga + rating (di-align ke kanan) -->
         <div class="meta">
-          <div class="value">${priceHtml(currency === 'usd' ? p.price_usd : p.price_idr)}</div>
+          <div class="value">${priceHtml(currency === 'usd' ? p.price_usd : p.price_idr, p)}</div>
           ${rateHtml}
         </div>
       </div>
@@ -1020,7 +1045,7 @@ function applyFilters() {
     const desc = (p.desc || '').toLowerCase();
     const matchesQ = !q || name.includes(q) || desc.includes(q);
     const matchesCat = activeCat === 'all' || p.cat === activeCat;
-    const priceCheck = discounted((currency === 'usd') ? (p.price_usd || 0) : (p.price_idr || 0));
+    const priceCheck = discounted((currency === 'usd') ? (p.price_usd || 0) : (p.price_idr || 0), p);
     const matchesPrice = (priceCheck >= min && priceCheck <= max);
     return matchesQ && matchesCat && matchesPrice;
   });
@@ -1035,16 +1060,16 @@ function applyFilters() {
   if (sortVal === 'price-asc') {
     filtered.sort((a, b) =>
       currency === 'usd'
-        ? discounted(a.price_usd) - discounted(b.price_usd)
-        : discounted(a.price_idr) - discounted(b.price_idr)
+        ? discounted(a.price_usd, a) - discounted(b.price_usd, b)
+        : discounted(a.price_idr, a) - discounted(b.price_idr, b)
     );
   }
   
   if (sortVal === 'price-desc') {
     filtered.sort((a, b) =>
       currency === 'usd'
-        ? discounted(b.price_usd) - discounted(a.price_usd)
-        : discounted(b.price_idr) - discounted(a.price_idr)
+        ? discounted(b.price_usd, b) - discounted(a.price_usd, a)
+        : discounted(b.price_idr, b) - discounted(a.price_idr, a)
     );
   }
   
@@ -2056,7 +2081,7 @@ document.body.addEventListener('click', async (e) => {
     productDesc.textContent = prod.desc || '';
     if (productRelease) productRelease.textContent = prod.release_date ? `Release: ${prod.release_date}` : 'Release: -';
     if (productRarity) productRarity.textContent = prod.rarity || '';
-    if (productPrice) productPrice.innerHTML = priceHtml(currency === 'usd' ? prod.price_usd : prod.price_idr);
+    if (productPrice) productPrice.innerHTML = priceHtml(currency === 'usd' ? prod.price_usd : prod.price_idr, prod);
     if (productSKU) productSKU.textContent = prod.id || '-';
   
     // rating (keep existing logic)

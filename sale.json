@@ -1,4 +1,10 @@
 {
-  "enabled": true,
-  "percent": 40
+  "events": [
+    {
+      "enabled": true,
+      "percent": 40,
+      "start": "2026-12-25",
+      "end": "2027-01-31"
+    }
+  ]
 }
