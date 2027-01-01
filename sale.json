@@ -2,9 +2,12 @@
   "events": [
     {
       "enabled": true,
-      "percent": 40,
-      "start": "2026-12-25",
-      "end": "2026-12-31"
+      "percent": 10,
+      "start": "2027-01-01",
+      "end": "2027-01-15",
+      "categories": [
+        "armor"
+      ]
     }
   ]
 }

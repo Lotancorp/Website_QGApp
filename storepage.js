@@ -1029,6 +1029,37 @@ function render(list) {
 
 
 // ----------------- filtering -----------------
+// ----------------- categories from products.json -----------------
+// The sidebar lists the usual categories in index.html. Any other "cat" used in
+// products.json (for example "map") is added here, so new categories appear
+// without editing the HTML. Known labels keep their wording; others are title-cased.
+const CATEGORY_LABELS = { map: 'Map' };
+function categoryLabel(cat) {
+  if (CATEGORY_LABELS[cat]) return CATEGORY_LABELS[cat];
+  return String(cat).replace(/[_-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+function syncCategoryList() {
+  const cats = [];
+  (products || []).forEach(p => {
+    const cat = String((p && p.cat) || '').trim();
+    if (cat && cat !== 'all' && !cats.includes(cat)) cats.push(cat);
+  });
+  ['categoryList', 'categoryListMobile'].forEach(id => {
+    const list = document.getElementById(id);
+    if (!list) return;
+    const have = new Set(Array.from(list.querySelectorAll('li')).map(li => li.dataset.cat));
+    cats.forEach(cat => {
+      if (have.has(cat)) return;
+      const li = document.createElement('li');
+      li.dataset.cat = cat;
+      li.textContent = categoryLabel(cat);
+      if (id === 'categoryListMobile') li.classList.add('mobile-cat');
+      list.appendChild(li);
+      have.add(cat);
+    });
+  });
+}
+
 function applyFilters() {
   const searchEl = $('#search');
   const minEl = $('#minPrice');
@@ -2598,6 +2629,7 @@ async function init() {
   // 1) load data dulu
   await loadSale();
   await loadProducts();
+  syncCategoryList();
 
   // 2) tentukan currency awal
   const initialCurrency = detectInitialCurrency();
