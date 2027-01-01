@@ -2601,5 +2601,33 @@
     ],
     "rate": 4.9,
     "turntable": "turntable/symbol_of_warrior/index.html"
+  },
+  {
+    "_comment": "Products 82 Dragon Graveyard Map",
+    "id": 82,
+    "name": "Dragon Graveyard Map",
+    "cat": "map",
+    "price_usd": 70.0,
+    "price_idr": 1000000,
+    "rarity": "NEW RELEASE",
+    "desc": "New Custom Battle Map RF Online",
+    "thumbnail": "https://res.cloudinary.com/do1nbyqv0/image/upload/v1798772584/The_Dragon_Graveyard_dpib5b.png",
+    "images": [
+      "https://res.cloudinary.com/do1nbyqv0/image/upload/v1798772445/1_20270101_095538_njycm5.png"
+    ],
+    "videos": [
+      {
+        "title": "Dragon Graveyard",
+        "url": "https://www.youtube.com/watch?v=DApvsf2saMA"
+      }
+    ],
+    "youtube": "https://www.youtube.com/watch?v=DApvsf2saMA",
+    "release_date": "1 Januari 2027",
+    "tags": [
+      "rf online",
+      "skin",
+      "map"
+    ],
+    "rate": 4.0
   }
 ]
